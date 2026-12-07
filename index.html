@@ -197,8 +197,8 @@ const drawScene=()=>{
   Q(hx,g-hh,3,hh,"#5a3a1c");Q(hx+hw-3,g-hh,3,hh,"#5a3a1c");
   /* roof with shingles and thick snow */
   const rh=Math.ceil(hw/2)+4;
-  for(let i=0;i<rh;i++){const x0=hx-4+i,w=hw+8-2*i;if(w<=0)break;const y=g-hh-rh+i+1;Q(x0,y,w,1,i%4===0?"#6e1e22":"#8c2a2e");if(i%4===2)for(let k=x0+((i/4|0)%2?3:0);k<x0+w;k+=6)Q(k,y,1,2,"#6e1e22")}
-  for(let i=0;i<rh;i++){const y=g-hh-rh+i+1,w=Math.max(1,4-Math.floor(i/(rh/3)));Q(hx-4+i,y,w,1,"#f4f8ff");Q(hx+hw+4-i-w,y,w,1,"#dfe8f5")}
+  for(let i=0;i<rh;i++){const j=rh-1-i,x0=hx-4+j,w=hw+8-2*j;if(w<=0)continue;const y=g-hh-rh+i+1;Q(x0,y,w,1,i%4===0?"#6e1e22":"#8c2a2e");if(i%4===2)for(let k=x0+((i/4|0)%2?3:0);k<x0+w;k+=6)Q(k,y,1,2,"#6e1e22")}
+  for(let i=0;i<rh;i++){const j=rh-1-i,x0=hx-4+j,w=hw+8-2*j;if(w<=0)continue;const y=g-hh-rh+i+1,sw=Math.min(w,Math.max(2,5-Math.floor(i/(rh/3))));Q(x0,y,sw,1,"#f4f8ff");Q(x0+w-sw,y,sw,1,"#dfe8f5")}
   Q(hx-6,g-hh,hw+12,3,"#f4f8ff");Q(hx-6,g-hh+3,hw+12,1,"#c6d3f0");
   for(let x=hx-4;x<hx+hw+4;x+=5+Math.floor(rnd()*4))Q(x,g-hh+4,1,1+Math.floor(rnd()*3),"#eef4ff");
   /* string lights hanging under the eave */
