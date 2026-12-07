@@ -57,7 +57,6 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .price{font:700 20px "Fredoka","Nunito",sans-serif;color:var(--gold);white-space:nowrap}
 .badge{font:600 13px "Fredoka","Nunito",sans-serif;padding:3px 8px;border:2px solid #000;white-space:nowrap}
-.want{background:var(--red);color:#fff}
 .group{background:var(--pine);color:#fff}
 .card::before{content:"";position:absolute;left:50%;top:-10px;width:28px;height:16px;margin-left:-14px;background:radial-gradient(circle at 7px 8px,var(--gold) 0 6px,transparent 7px),radial-gradient(circle at 21px 8px,var(--gold) 0 6px,transparent 7px);border-radius:2px}
 .card p{margin:0;color:#e4e0e6;font-size:16px;overflow-wrap:anywhere}
@@ -101,12 +100,6 @@ footer{background:var(--berry);color:#ffe3df;font-size:15px;padding-block:28px;b
 </header>
 <main>
   <div class="wrap gut">
-    <div class="bar">
-      <div class="chips" role="group" aria-label="Filter">
-        <button class="chip" data-f="all" aria-pressed="true">All</button>
-        <button class="chip" data-f="want" aria-pressed="false">Most wanted</button>
-      </div>
-    </div>
     <div class="grid" id="grid"></div>
   </div>
 </main>
@@ -118,11 +111,11 @@ footer{background:var(--berry);color:#ffe3df;font-size:15px;padding-block:28px;b
    name: gift name              price: price (any text)
    cat: tech | book | wear | home | exp | other
    url: shop link (must start with https://, or "")
-   note: details                want: true = "Really want"
+   note: details
    group: true = group gift (anyone can chip in any amount) */
 const WISHES=[
-  {name:"Claude Code subscription",price:"€18 / £18 a month",cat:"tech",url:"https://claude.com/pricing",note:"The Claude Pro plan, which includes Claude Code, costs about €18 a month (plus VAT in the EU) or £18 a month in the UK. Chip in whatever you like, whether that's a few euros or pounds or a whole month. Every bit helps!",want:true,group:true},
-  {name:"MacBook Neo, 512 GB",price:"€899 / £799",cat:"tech",url:"https://www.apple.com/uk/shop/buy-mac/macbook-neo",note:"The larger 512 GB storage option (it also adds Touch ID). Any colour is fine. The euro price varies slightly by country. Chip in whatever you like, since every bit helps!",want:true,group:true},
+  {name:"Claude Code subscription",price:"€18 / £18 a month",cat:"tech",url:"https://claude.com/pricing",note:"The Claude Pro plan, which includes Claude Code, costs about €18 a month (plus VAT in the EU) or £18 a month in the UK. Chip in whatever you like, whether that's a few euros or pounds or a whole month. Every bit helps!",group:true},
+  {name:"MacBook Neo, 512 GB",price:"€899 / £799",cat:"tech",url:"https://www.apple.com/uk/shop/buy-mac/macbook-neo",note:"The larger 512 GB storage option (it also adds Touch ID). Any colour is fine. The euro price varies slightly by country. Chip in whatever you like, since every bit helps!",group:true},
 ];
 /* ===== end of list ===== */
 const PAL={g:"#c9d1e0",b:"#4aa3ff",s:"#8d96a8",r:"#e03a3a",G:"#2f9e55",B:"#3b5bdb",w:"#e8ecff",p:"#f5e6c8",W:"#f4f8ff",o:"#a86b34",y:"#ffd34d",d:"#5a3a1c",k:"#1a1a1a"};
@@ -177,9 +170,8 @@ const sceneRO=new ResizeObserver(drawScene);sceneRO.observe(sc);
 const fl=$("flakes");fl.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%9}s;animation-delay:-${(i*13)%12}s;${i%3?"":"width:6px;height:6px;"}"></i>`).join("");
 
 
-let filter="all";
 function render(){
-  const list=WISHES.filter(i=>filter==="all"||(filter==="want"&&i.want));
+  const list=WISHES;
   $("sAll").textContent=WISHES.length;
   if(!list.length){$("grid").innerHTML=`<div class="empty">No wishes to show.</div>`;return}
   $("grid").innerHTML=list.map(i=>{
@@ -189,13 +181,12 @@ function render(){
       <span class="cat">${esc((CATS[i.cat]||CATS.other)[0])}</span>
       <h3>${esc(i.name)}</h3>
       <div class="body">
-        <div class="meta">${i.price?`<span class="price">${esc(i.price)}</span>`:""}${i.want?`<span class="badge want">Really want</span>`:""}${i.group?`<span class="badge group">Group gift</span>`:""}</div>
+        <div class="meta">${i.price?`<span class="price">${esc(i.price)}</span>`:""}${i.group?`<span class="badge group">Group gift</span>`:""}</div>
         ${i.note?`<p>${esc(i.note)}</p>`:""}
         ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">View in shop ↗</a>`:""}
         ${i.group?`<div class="acts"><span class="chip-in">Chip in any amount you like</span></div>`:""}
       </div></article>`}).join("");
 }
-document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 render();
 }
 </script>
