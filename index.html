@@ -5,36 +5,37 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Cesare's Christmas Letter</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE occasion: a cosy winter night in a blocky pixel world, festive but calm
    IDEA a 2D sandbox cross-section: alpine Christmas village on the surface, the wish list stored underground like loot
    PICTURE pixel scene: starry sky, snowy peaks, pines, a lit chalet with fairy lights, then snow/dirt/stone strata with ore
    COLOUR fixed night palette: midnight blue sky, snow white, pine green, wood brown, stone grey, gold accent, berry red
-   TYPE Fredoka for titles, labels and buttons (crisp, chunky) + Nunito for reading
+   QUIET LUXURY overlay: oxblood and cashmere, brass instead of bright gold, Cormorant Garamond for names and figures
+   TYPE Fredoka for labels + Nunito for reading
    LAYOUT title band on sky, scene full width beneath, wishes as inventory panels in the stone layer; phone: same order, one column */
-:root{color-scheme:dark;--sky:#0e1838;--sky2:#1b2c5e;--snow:#eef4ff;--ink:#f3efe6;--soft:#c4c9d8;--stone:#2b2e36;--stone2:#34383f;--bgred:#a3191d;--bgred2:#8f1418;--deep:#1c1d22;--wood:#8a5a2b;--wood2:#6b4220;--woodl:#b07a3e;--pine:#1f6b45;--gold:#ffd34d;--red:#d8322e;--red2:#a3161c;--berry:#7a0d14;--ok:#7be0a6}
+:root{color-scheme:dark;--sky:#0e1838;--sky2:#1b2c5e;--snow:#eef4ff;--ink:#f3efe6;--soft:#c4c9d8;--stone:#2b2e36;--stone2:#34383f;--bgred:#5e1a1d;--bgred2:#541619;--cash:#f2ebdf;--cashink:#3a2a20;--brass:#b8975a;--deep:#1c1d22;--wood:#8a5a2b;--wood2:#6b4220;--woodl:#b07a3e;--pine:#1f6b45;--gold:#d4b878;--red:#8c2a2e;--red2:#6e1e22;--berry:#3f0f12;--ok:#7be0a6}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bgred);color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
+body{background:var(--berry);color:var(--ink);font:16px/1.55 "Nunito",system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:1240px;margin:0 auto}
 .gut{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 header{background:var(--sky);position:relative;overflow:hidden}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:clamp(28px,4vw,52px);position:relative;z-index:2}
-h1{font:700 clamp(36px,6vw,56px)/1.05 "Fredoka","Nunito",sans-serif;margin:0;color:var(--snow);text-shadow:4px 4px 0 #000a;text-wrap:balance}
-.sub{margin:10px 0 0;color:#e6ebf7;font-size:17px;max-width:60ch}
+h1{font:600 clamp(40px,6.5vw,64px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;margin:0;color:var(--cash);text-shadow:0 2px 12px #0008;text-wrap:balance}
+.sub{margin:10px 0 0;color:#e8e2d6;font:italic 500 21px/1.4 "Cormorant Garamond",Georgia,serif;max-width:60ch}
 .stats{display:flex;gap:12px;flex-wrap:wrap}
-.stat{background:var(--red);border:4px solid var(--berry);box-shadow:inset 3px 3px 0 #ff6b5e,inset -3px -3px 0 var(--red2);padding:8px 14px;color:var(--snow)}
-.stat b{display:block;font:700 30px/1 "Fredoka","Nunito",sans-serif;color:var(--gold)}
-.stat span{color:#fff;font:400 14px "Fredoka","Nunito",sans-serif}
+.stat{background:var(--red2);border:1px solid var(--brass);box-shadow:inset 0 0 0 4px var(--red2),inset 0 0 0 5px #b8975a66;padding:10px 18px;color:var(--cash)}
+.stat b{display:block;font:600 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--gold)}
+.stat span{color:var(--cash);font:500 14px "Nunito",sans-serif;letter-spacing:.04em}
 .fig{position:relative;height:clamp(230px,30vw,330px);margin-top:-8px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .flakes{position:absolute;inset:0;pointer-events:none;z-index:1}
 .flakes i{position:absolute;top:-10px;width:4px;height:4px;background:var(--snow);opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(-20px,520px,0)}}
 main{position:relative;background:var(--bgred);background-image:linear-gradient(var(--bgred2) 2px,transparent 2px),linear-gradient(90deg,var(--bgred2) 2px,transparent 2px);background-size:48px 48px;padding-block:24px 56px}
-main::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 16px,#fff 16px 32px);border-bottom:4px solid var(--berry)}
-main::after{content:"";position:absolute;left:0;right:0;top:18px;height:12px;background:radial-gradient(circle at 24px 6px,var(--gold) 0 4px,transparent 5px) 0 0/96px 12px,radial-gradient(circle at 72px 6px,#2f9e55 0 4px,transparent 5px) 0 0/96px 12px;pointer-events:none}
+main::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 16px,var(--cash) 16px 32px);border-bottom:2px solid var(--brass)}
+main::after{content:"";position:absolute;left:0;right:0;top:18px;height:12px;background:radial-gradient(circle at 24px 6px,var(--gold) 0 4px,transparent 5px) 0 0/96px 12px,radial-gradient(circle at 72px 6px,#4a5e45 0 4px,transparent 5px) 0 0/96px 12px;pointer-events:none}
 .bar{margin-top:20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 button{font:600 15px "Fredoka","Nunito",sans-serif;min-height:44px;padding:0 16px;border:3px solid #000;background:#5d6370;color:var(--snow);cursor:pointer;box-shadow:inset 3px 3px 0 #ffffff33,inset -3px -3px 0 #0006}
@@ -48,19 +49,19 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .hidden{display:none!important}
 .note{font-size:16px;color:#fff1ee;margin:14px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;padding-top:24px}
-.card{position:relative;background:#22151a;border:4px solid #000;box-shadow:inset 0 0 0 4px var(--berry),inset 0 0 0 7px var(--gold),6px 6px 0 #0006;padding:24px 22px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-content:start}
-.slot{grid-row:span 2;width:84px;height:84px;background:var(--red2);border:4px solid #000;box-shadow:inset 3px 3px 0 #e8554c,inset -3px -3px 0 var(--berry);display:grid;place-items:center}
+.card{position:relative;background:var(--cash);color:var(--cashink);border:1px solid var(--brass);box-shadow:inset 0 0 0 6px var(--cash),inset 0 0 0 7px #b8975a88,0 10px 30px #0005;padding:24px 22px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-content:start}
+.slot{grid-row:span 2;width:84px;height:84px;background:var(--red2);border:1px solid var(--brass);box-shadow:inset 0 0 0 4px var(--red2),inset 0 0 0 5px #d4b87866;display:grid;place-items:center}
 .slot svg{width:56px;height:56px;shape-rendering:crispEdges}
-.cat{font:500 15px "Fredoka","Nunito",sans-serif;color:var(--soft);align-self:end}
-.card h3{font:600 24px/1.2 "Fredoka","Nunito",sans-serif;margin:0;color:var(--snow);overflow-wrap:anywhere}
+.cat{font:600 13px "Nunito",sans-serif;letter-spacing:.06em;color:#8a7563;align-self:end}
+.card h3{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;margin:0;color:var(--cashink);overflow-wrap:anywhere}
 .body{grid-column:1/-1;display:grid;gap:8px;margin-top:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.price{font:700 20px "Fredoka","Nunito",sans-serif;color:var(--gold);white-space:nowrap}
-.badge{font:600 13px "Fredoka","Nunito",sans-serif;padding:3px 8px;border:2px solid #000;white-space:nowrap}
-.group{background:var(--pine);color:#fff}
-.card::before{content:"";position:absolute;left:50%;top:-10px;width:28px;height:16px;margin-left:-14px;background:radial-gradient(circle at 7px 8px,var(--gold) 0 6px,transparent 7px),radial-gradient(circle at 21px 8px,var(--gold) 0 6px,transparent 7px);border-radius:2px}
-.card p{margin:0;color:#e4e0e6;font-size:16px;overflow-wrap:anywhere}
-.card a{color:#9cc4ff;font-weight:800;overflow-wrap:anywhere}
+.price{font:600 24px "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:#7a5a24;white-space:nowrap}
+.badge{font:600 13px "Nunito",sans-serif;letter-spacing:.04em;padding:3px 10px;border:1px solid #2f3f2c;white-space:nowrap}
+.group{background:#4a5e45;color:#f2ebdf}
+.card::before{content:"";position:absolute;left:50%;top:-10px;width:28px;height:16px;margin-left:-14px;background:radial-gradient(circle at 7px 8px,var(--brass) 0 6px,transparent 7px),radial-gradient(circle at 21px 8px,var(--brass) 0 6px,transparent 7px);border-radius:2px}
+.card p{margin:0;color:#4e3d31;font-size:16px;overflow-wrap:anywhere}
+.card a{color:var(--red);font-weight:700;text-underline-offset:3px;overflow-wrap:anywhere}
 .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding-top:6px}
 .acts button{font-size:14px}
 .chip-in{display:block;font:600 15px "Fredoka","Nunito",sans-serif;color:var(--ok)}
@@ -79,7 +80,7 @@ input,select,textarea{font:16px "Nunito",sans-serif;padding:10px 12px;border:3px
 .fbtns{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;border:3px solid var(--gold);color:var(--snow);padding:10px 16px;font:600 15px "Fredoka","Nunito",sans-serif;display:flex;gap:12px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
 .toast button{min-height:34px}
-footer{background:var(--berry);color:#ffe3df;font-size:15px;padding-block:28px;border-top:10px solid transparent;border-image:repeating-linear-gradient(90deg,var(--red) 0 16px,#fff 16px 32px) 10}
+footer{background:var(--berry);color:#e8e2d6;font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:19px;padding-block:28px;border-top:10px solid transparent;border-image:repeating-linear-gradient(90deg,var(--red) 0 16px,var(--cash) 16px 32px) 10}
 @media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.slot{width:68px;height:68px}.slot svg{width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.flakes{display:none}}
 </style>
