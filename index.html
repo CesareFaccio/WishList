@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Cesare's Christmas Letter</title>
+<title>La lettera di Natale di Cesare</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -24,6 +24,12 @@ header{background:var(--sky);position:relative;overflow:hidden}
 .head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:clamp(28px,4vw,52px);position:relative;z-index:2}
 h1{font:600 clamp(40px,6.5vw,64px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:.01em;margin:0;color:var(--cash);text-shadow:0 2px 12px #0008;text-wrap:balance}
 .sub{margin:10px 0 0;color:#e8e2d6;font:italic 500 21px/1.4 "Cormorant Garamond",Georgia,serif;max-width:60ch}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.lang{display:inline-flex;border:1px solid var(--brass);background:#0e1838aa}
+.lang button{min-height:40px;min-width:52px;padding:0 12px;border:0;background:transparent;color:var(--cash);font:600 15px "Nunito",sans-serif;letter-spacing:.08em;box-shadow:none}
+.lang button:hover{background:#ffffff14}
+.lang button[aria-pressed=true]{background:var(--brass);color:#2a1d00}
+@media(max-width:600px){.side{flex-direction:row;align-items:center;width:100%;justify-content:space-between}}
 .stats{display:flex;gap:12px;flex-wrap:wrap}
 .stat{background:var(--red2);border:1px solid var(--brass);box-shadow:inset 0 0 0 4px var(--red2),inset 0 0 0 5px #b8975a66;padding:10px 18px;color:var(--cash)}
 .stat b{display:block;font:600 34px/1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:var(--gold)}
@@ -92,11 +98,17 @@ footer{background:var(--berry);color:#e8e2d6;font-family:"Cormorant Garamond",Ge
   <div class="flakes" id="flakes" aria-hidden="true"></div>
   <div class="wrap gut head">
     <div>
-      <h1 id="title">Cesare's Christmas Letter</h1>
-      <p class="sub" id="sub">Make Cesare happy this Christmas :)</p>
+      <h1 id="title">La lettera di Natale di Cesare</h1>
+      <p class="sub" id="sub">Rendi felice Cesare questo Natale :)</p>
     </div>
-    <div class="stats">
-      <div class="stat"><b id="sAll">0</b><span>wishes</span></div>
+    <div class="side">
+      <div class="lang" role="group" aria-label="Language / Lingua">
+        <button type="button" data-l="it" aria-pressed="true" lang="it">IT</button>
+        <button type="button" data-l="en" aria-pressed="false" lang="en">UK</button>
+      </div>
+      <div class="stats">
+        <div class="stat"><b id="sAll">0</b><span id="sLbl">desideri</span></div>
+      </div>
     </div>
   </div>
   <div class="fig" aria-hidden="true"><svg id="scene" shape-rendering="crispEdges"></svg></div>
@@ -106,20 +118,27 @@ footer{background:var(--berry);color:#e8e2d6;font-family:"Cormorant Garamond",Ge
     <div class="grid" id="grid"></div>
   </div>
 </main>
-<footer><div class="wrap gut">Thank you so much, and merry Christmas!</div></footer>
+<footer><div class="wrap gut" id="foot">Grazie di cuore e buon Natale!</div></footer>
 
 <script>
 {
 /* ===== YOUR LIST: edit here =====
-   name: gift name              price: price (any text)
+   Each wish has shared fields plus an "it" (Italian) and an "en" (English) version.
    cat: tech | book | wear | home | exp | other (picks the picture)
    icon: "claude" | "apple" (optional: draws that logo instead of the category picture)
-   url: shop link (must start with https://, or "")
-   note: details
-   group: true = group gift (anyone can chip in any amount) */
+   group: true = group gift (anyone can chip in any amount)
+   it / en: name, price (any text), note, url (shop link, must start with https://) */
 const WISHES=[
-  {name:"Claude Code subscription",price:"€18 / £18 a month",cat:"tech",icon:"claude",url:"https://claude.com/pricing",note:"The Claude Pro plan, which includes Claude Code, costs about €18 a month (plus VAT in the EU) or £18 a month in the UK. My coding sidekick for uni projects and the dissertation, so I can debug at 2am without crying at 2am.",group:false},
-  {name:"MacBook Neo, 512 GB, Indigo",price:"€899 / £799",cat:"tech",icon:"apple",url:"https://www.apple.com/uk/shop/buy-mac/macbook-neo/indigo-512gb",note:"The 512 GB version in Indigo (blue). The euro price varies slightly by country. A light, speedy laptop to carry to every lecture and library session, so my dissertation can follow me everywhere (no more excuses!).",group:true},
+  {cat:"tech",icon:"claude",group:false,
+   en:{name:"Claude Code subscription",price:"€18 / £18 a month",url:"https://claude.com/pricing",
+       note:"The Claude Pro plan, which includes Claude Code, costs about €18 a month (plus VAT in the EU) or £18 a month in the UK. My coding sidekick for uni projects and the dissertation, so I can debug at 2am without crying at 2am."},
+   it:{name:"Abbonamento a Claude Code",price:"€18 / £18 al mese",url:"https://claude.com/pricing",
+       note:"Il piano Claude Pro, che include Claude Code, costa circa €18 al mese (più IVA nell'UE) o £18 al mese nel Regno Unito. Il mio compagno di programmazione per i progetti universitari e la tesi, così posso fare debug alle 2 di notte senza piangere alle 2 di notte."}},
+  {cat:"tech",icon:"apple",group:true,
+   en:{name:"MacBook Neo, 512 GB, Indigo",price:"€899 / £799",url:"https://www.apple.com/uk/shop/buy-mac/macbook-neo/indigo-512gb",
+       note:"The 512 GB version in Indigo (blue). The euro price varies slightly by country. A light, speedy laptop to carry to every lecture and library session, so my dissertation can follow me everywhere (no more excuses!)."},
+   it:{name:"MacBook Neo, 512 GB, Indigo",price:"€899 / £799",url:"https://www.apple.com/it/shop/buy-mac/macbook-neo",
+       note:"La versione da 512 GB in Indigo (blu). Il prezzo in euro varia leggermente da paese a paese. Un portatile leggero e veloce da portare a ogni lezione e in biblioteca, così la mia tesi mi segue ovunque (niente più scuse!)."}},
 ];
 /* ===== end of list ===== */
 const PAL={g:"#c9d1e0",b:"#4aa3ff",s:"#8d96a8",r:"#e03a3a",G:"#2f9e55",B:"#3b5bdb",w:"#e8ecff",p:"#f5e6c8",W:"#f4f8ff",o:"#a86b34",y:"#ffd34d",d:"#5a3a1c",k:"#1a1a1a"};
@@ -228,22 +247,31 @@ const sceneRO=new ResizeObserver(drawScene);sceneRO.observe(sc);
 const fl=$("flakes");fl.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%9}s;animation-delay:-${(i*13)%12}s;${i%3?"":"width:4px;height:4px;"}"></i>`).join("");
 
 
+const TXT={
+  it:{title:"La lettera di Natale di Cesare",sub:"Rendi felice Cesare questo Natale :)",count:"desideri",foot:"Grazie di cuore e buon Natale!",group:"Regalo di gruppo",shop:"Vedi nel negozio ↗",empty:"Nessun desiderio da mostrare."},
+  en:{title:"Cesare's Christmas Letter",sub:"Make Cesare happy this Christmas :)",count:"wishes",foot:"Thank you so much, and merry Christmas!",group:"Group gift",shop:"View in shop ↗",empty:"No wishes to show."}};
+let lang="it";
+try{const saved=localStorage.getItem("wl-lang");if(saved==="en"||saved==="it")lang=saved}catch(e){}
 function render(){
-  const list=WISHES;
+  const T=TXT[lang];
+  document.documentElement.lang=lang;document.title=T.title;
+  $("title").textContent=T.title;$("sub").textContent=T.sub;$("sLbl").textContent=T.count;$("foot").textContent=T.foot;
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===lang));
   $("sAll").textContent=WISHES.length;
-  if(!list.length){$("grid").innerHTML=`<div class="empty">No wishes to show.</div>`;return}
-  $("grid").innerHTML=list.map(i=>{
+  if(!WISHES.length){$("grid").innerHTML=`<div class="empty">${T.empty}</div>`;return}
+  $("grid").innerHTML=WISHES.map(w=>{
+    const i={...w,...(w[lang]||w.en||{})};
     const url=typeof i.url==="string"&&/^https:\/\//i.test(i.url)?i.url:"";
     return `<article class="card">
       <div class="slot${ICONS[i.icon]?" logo":""}">${ICONS[i.icon]?ICONS[i.icon]():glyph(i.cat)}</div>
       <h3>${esc(i.name)}</h3>
       <div class="body">
-        <div class="meta">${i.price?`<span class="price">${esc(i.price)}</span>`:""}${i.group?`<span class="badge group">Group gift</span>`:""}</div>
+        <div class="meta">${i.price?`<span class="price">${esc(i.price)}</span>`:""}${i.group?`<span class="badge group">${T.group}</span>`:""}</div>
         ${i.note?`<p>${esc(i.note)}</p>`:""}
-        ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">View in shop ↗</a>`:""}
-        
+        ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${T.shop}</a>`:""}
       </div></article>`}).join("");
 }
+document.querySelectorAll(".lang button").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.l;try{localStorage.setItem("wl-lang",lang)}catch(e){}render()}));
 render();
 }
 </script>
