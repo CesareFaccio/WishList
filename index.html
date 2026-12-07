@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="it">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La mia lista dei desideri</title>
+<title>My Wishlist</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -90,11 +90,11 @@ footer{background:var(--berry);color:#ffe3df;font-size:15px;padding-block:28px;b
   <div class="flakes" id="flakes" aria-hidden="true"></div>
   <div class="wrap gut head">
     <div>
-      <h1 id="title">La mia lista dei desideri</h1>
-      <p class="sub" id="sub">Le cose che mi piacerebbe ricevere per Natale. Se vuoi contribuire a uno di questi regali, scrivimi!</p>
+      <h1 id="title">My wishlist</h1>
+      <p class="sub" id="sub">Things I'd love this Christmas. If you'd like to chip in to one of these gifts, get in touch!</p>
     </div>
     <div class="stats">
-      <div class="stat"><b id="sAll">0</b><span>desideri</span></div>
+      <div class="stat"><b id="sAll">0</b><span>wishes</span></div>
     </div>
   </div>
   <div class="fig" aria-hidden="true"><svg id="scene" shape-rendering="crispEdges"></svg></div>
@@ -102,37 +102,37 @@ footer{background:var(--berry);color:#ffe3df;font-size:15px;padding-block:28px;b
 <main>
   <div class="wrap gut">
     <div class="bar">
-      <div class="chips" role="group" aria-label="Filtro">
-        <button class="chip" data-f="all" aria-pressed="true">Tutti</button>
-        <button class="chip" data-f="want" aria-pressed="false">I più desiderati</button>
+      <div class="chips" role="group" aria-label="Filter">
+        <button class="chip" data-f="all" aria-pressed="true">All</button>
+        <button class="chip" data-f="want" aria-pressed="false">Most wanted</button>
       </div>
     </div>
     <div class="grid" id="grid"></div>
   </div>
 </main>
-<footer><div class="wrap gut">Grazie di cuore e buon Natale!</div></footer>
+<footer><div class="wrap gut">Thank you so much, and merry Christmas!</div></footer>
 
 <script>
 {
-/* ===== LA TUA LISTA: modifica qui =====
-   name: nome del regalo        price: prezzo (testo libero)
+/* ===== YOUR LIST: edit here =====
+   name: gift name              price: price (any text)
    cat: tech | book | wear | home | exp | other
-   url: link al negozio (deve iniziare con https://, oppure "")
-   note: dettagli               want: true = "Lo desidero tanto"
-   group: true = regalo di gruppo (si può contribuire con qualsiasi cifra) */
+   url: shop link (must start with https://, or "")
+   note: details                want: true = "Really want"
+   group: true = group gift (anyone can chip in any amount) */
 const WISHES=[
-  {name:"Abbonamento a Claude Code",price:"€18 / £18 al mese",cat:"tech",url:"https://claude.com/pricing",note:"Il piano Claude Pro, che include Claude Code, costa circa €18 al mese (più IVA nell'UE) o £18 al mese nel Regno Unito. Contribuisci con quello che vuoi: pochi euro o sterline, oppure un mese intero. Ogni aiuto è prezioso!",want:true,group:true},
-  {name:"MacBook Neo, 512 GB",price:"€899 / £799",cat:"tech",url:"https://www.apple.com/uk/shop/buy-mac/macbook-neo",note:"La versione con più spazio di archiviazione, 512 GB (include anche Touch ID). Va bene qualsiasi colore. Il prezzo in euro varia leggermente da paese a paese. Contribuisci con quello che vuoi: ogni aiuto è prezioso!",want:true,group:true},
+  {name:"Claude Code subscription",price:"€18 / £18 a month",cat:"tech",url:"https://claude.com/pricing",note:"The Claude Pro plan, which includes Claude Code, costs about €18 a month (plus VAT in the EU) or £18 a month in the UK. Chip in whatever you like, whether that's a few euros or pounds or a whole month. Every bit helps!",want:true,group:true},
+  {name:"MacBook Neo, 512 GB",price:"€899 / £799",cat:"tech",url:"https://www.apple.com/uk/shop/buy-mac/macbook-neo",note:"The larger 512 GB storage option (it also adds Touch ID). Any colour is fine. The euro price varies slightly by country. Chip in whatever you like, since every bit helps!",want:true,group:true},
 ];
-/* ===== fine lista ===== */
+/* ===== end of list ===== */
 const PAL={g:"#c9d1e0",b:"#4aa3ff",s:"#8d96a8",r:"#e03a3a",G:"#2f9e55",B:"#3b5bdb",w:"#e8ecff",p:"#f5e6c8",W:"#f4f8ff",o:"#a86b34",y:"#ffd34d",d:"#5a3a1c",k:"#1a1a1a"};
 const CATS={
- tech:["Tecnologia",["..........",".kkkkkkkk.",".kbbbbbbk.",".kbwbbbbk.",".kbbbbbbk.",".kkkkkkkk.","ssssssssss",".gggggggg.","..........",".........."]],
- book:["Libri",["..........",".BBBBBBB..",".BwwwwwBB.",".BwBBBwBB.",".BwwwwwBB.",".BwwwwwBB.",".BBBBBBBB.",".pppppppB.","..BBBBBBB.",".........."]],
- wear:["Abbigliamento",["....W.....","...rrr....","..rrrrr...",".rrrrrrr..",".rrrrrrr..",".WWWWWWW..",".WrWrWrW..","....rr....","....rrr...",".........."]],
- home:["Casa",["....W.....","...WWW....","..rrrrr...",".rrrrrrr..","rrrrrrrrr.",".ooooooo..",".oyoodoo..",".ooooodo..",".ooooodo..",".........."]],
- exp:["Esperienze",["..........","..........","yyyyyyyyyy","yrryyykyyy","yyyyyyyyyy",".yyyyykyy.","yyyyyyyyyy","yrrrryykyy","yyyyyyyyyy",".........."]],
- other:["Altro",["..r....r..","...r..r...","....rr....","rrrrrrrrrr","GGGGrrGGGG","GGGGrrGGGG","GGGGrrGGGG","GGGGrrGGGG","GGGGrrGGGG",".........."]]};
+ tech:["Tech",["..........",".kkkkkkkk.",".kbbbbbbk.",".kbwbbbbk.",".kbbbbbbk.",".kkkkkkkk.","ssssssssss",".gggggggg.","..........",".........."]],
+ book:["Books",["..........",".BBBBBBB..",".BwwwwwBB.",".BwBBBwBB.",".BwwwwwBB.",".BwwwwwBB.",".BBBBBBBB.",".pppppppB.","..BBBBBBB.",".........."]],
+ wear:["Clothes",["....W.....","...rrr....","..rrrrr...",".rrrrrrr..",".rrrrrrr..",".WWWWWWW..",".WrWrWrW..","....rr....","....rrr...",".........."]],
+ home:["Home",["....W.....","...WWW....","..rrrrr...",".rrrrrrr..","rrrrrrrrr.",".ooooooo..",".oyoodoo..",".ooooodo..",".ooooodo..",".........."]],
+ exp:["Experiences",["..........","..........","yyyyyyyyyy","yrryyykyyy","yyyyyyyyyy",".yyyyykyy.","yyyyyyyyyy","yrrrryykyy","yyyyyyyyyy",".........."]],
+ other:["Other",["..r....r..","...r..r...","....rr....","rrrrrrrrrr","GGGGrrGGGG","GGGGrrGGGG","GGGGrrGGGG","GGGGrrGGGG","GGGGrrGGGG",".........."]]};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const glyph=k=>{const m=(CATS[k]||CATS.other)[1];let r="";m.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PAL[ch])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[ch]}"/>`}));return `<svg viewBox="0 0 10 10" aria-hidden="true">${r}</svg>`};
@@ -181,7 +181,7 @@ let filter="all";
 function render(){
   const list=WISHES.filter(i=>filter==="all"||(filter==="want"&&i.want));
   $("sAll").textContent=WISHES.length;
-  if(!list.length){$("grid").innerHTML=`<div class="empty">Nessun desiderio da mostrare.</div>`;return}
+  if(!list.length){$("grid").innerHTML=`<div class="empty">No wishes to show.</div>`;return}
   $("grid").innerHTML=list.map(i=>{
     const url=typeof i.url==="string"&&/^https:\/\//i.test(i.url)?i.url:"";
     return `<article class="card">
@@ -189,10 +189,10 @@ function render(){
       <span class="cat">${esc((CATS[i.cat]||CATS.other)[0])}</span>
       <h3>${esc(i.name)}</h3>
       <div class="body">
-        <div class="meta">${i.price?`<span class="price">${esc(i.price)}</span>`:""}${i.want?`<span class="badge want">Lo desidero tanto</span>`:""}${i.group?`<span class="badge group">Regalo di gruppo</span>`:""}</div>
+        <div class="meta">${i.price?`<span class="price">${esc(i.price)}</span>`:""}${i.want?`<span class="badge want">Really want</span>`:""}${i.group?`<span class="badge group">Group gift</span>`:""}</div>
         ${i.note?`<p>${esc(i.note)}</p>`:""}
-        ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">Vedi nel negozio ↗</a>`:""}
-        ${i.group?`<div class="acts"><span class="chip-in">Contribuisci con la cifra che vuoi</span></div>`:""}
+        ${url?`<a href="${esc(url)}" target="_blank" rel="noopener">View in shop ↗</a>`:""}
+        ${i.group?`<div class="acts"><span class="chip-in">Chip in any amount you like</span></div>`:""}
       </div></article>`}).join("");
 }
 document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
