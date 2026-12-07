@@ -146,7 +146,23 @@ const drawScene=()=>{
   const ridge=(amp,base,f1,f2,ph,fill,cap)=>{for(let x=0;x<cols;x++){const h=Math.round(base+amp*(Math.sin(x*f1+ph)*.6+Math.sin(x*f2+ph*2)*.4));const top=g-h;R(x,top,1,g-top,fill);R(x,top,1,Math.min(3,Math.max(1,Math.round(h/5))),cap)}};
   ridge(rows*0.22,rows*0.28,0.045,0.11,1,"#2f4a8a","#cfdcff");
   ridge(rows*0.14,rows*0.16,0.07,0.17,4,"#22386f","#eef4ff");
-  const tree=(x,h)=>{const top=g-h;R(x-1,g-2,2,2,"#5a3a1c");const layers=Math.max(3,Math.floor(h/3));for(let i=0;i<h-2;i++){const w=1+Math.floor((i%layers)/1.5)+Math.floor(i/layers);R(x-w,top+i,w*2,1,i%2?"#1f6b45":"#17573a");if(i%layers===0)R(x-w,top+i,w,1,"#f4f8ff")}R(x-1,top-1,2,1,"#ffd34d");for(let i=3;i<h-3;i+=3){const w=1+Math.floor((i%layers)/1.5)+Math.floor(i/layers);R(x+(i%2?w-1:-w),top+i,1,1,i%6?"#ff3b30":"#ffd34d")}};
+  const F=4,u=c/F,Q=(x,y,w,h,f)=>out.push(`<rect x="${x*u}" y="${y*u}" width="${w*u}" height="${h*u}" fill="${f}"/>`);
+  const tree=(x,h)=>{
+    const X=x*F,B=g*F,Hh=h*F,top=B-Hh,trunk=7,tiers=h>14?4:3,th=Math.round((Hh-trunk)/tiers*1.5),orn=["#d4b878","#9e2a2e","#f2ebdf"];
+    Q(X-2,B-trunk,4,trunk,"#4a2f17");Q(X-2,B-trunk,1,trunk,"#6b4426");
+    for(let t=0;t<tiers;t++){
+      const ty=top+3+Math.round(t*(Hh-trunk-3-th)/(tiers-1)),mw=Math.round(Hh*0.27*(0.5+0.5*(t+1)/tiers));
+      for(let r=0;r<th;r++){
+        const hw=Math.max(1,Math.round(mw*(r+1)/th));
+        Q(X-hw,ty+r,hw,1,"#2d7049");Q(X,ty+r,hw,1,"#1c5036");
+        if(r>1&&r%3===0)Q(X-hw+1,ty+r,Math.max(1,Math.round(hw*0.6)),1,"#38804f");
+        if(r<th*0.6)Q(X-hw,ty+r,Math.max(1,Math.round(hw*0.4)),1,"#eef3fb");
+      }
+      Q(X-mw,ty+th-1,mw*2,1,"#163f2b");
+      for(let k=0;k<2;k++){const r=Math.floor(th*(0.55+rnd()*0.35)),hw=Math.round(mw*(r+1)/th),px=X+Math.round((rnd()*1.6-0.8)*hw);Q(px-1,ty+r,2,2,orn[(t+k)%3])}
+    }
+    Q(X-1,top-2,2,6,"#d4b878");Q(X-3,top,6,2,"#d4b878");
+  };
   const hx=Math.floor(cols*(W<600?0.58:0.66)),hw=W<600?13:17,hh=W<600?7:9;
   for(let i=0;i<cols;i+=Math.floor(4+rnd()*7)){if(Math.abs(i-hx-hw/2)<hw/2+5)continue;if(W>=600&&i<cols*0.12)continue;tree(i,Math.floor(8+rnd()*(W<600?8:12)))}
   R(hx,g-hh,hw,hh,"#8a5a2b");for(let y=g-hh+1;y<g;y+=2)R(hx,y,hw,1,"#7a4e24");
