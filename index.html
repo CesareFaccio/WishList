@@ -198,9 +198,17 @@ const drawScene=()=>{
         if(r<th*0.6)Q(X-hw,ty+r,Math.max(1,Math.round(hw*0.4)),1,"#eef3fb");
       }
       Q(X-mw,ty+th-1,mw*2,1,"#163f2b");
-      for(let k=0;k<2;k++){const r=Math.floor(th*(0.55+rnd()*0.35)),hw=Math.round(mw*(r+1)/th),px=X+Math.round((rnd()*1.6-0.8)*hw);Q(px-1,ty+r,2,2,orn[(t+k)%3])}
+      /* tinsel garland: a gently sagging diagonal strand of brass beads across each tier */
+      const gr0=Math.floor(th*0.45),gr1=Math.floor(th*0.85),dir=t%2?1:-1;
+      for(let q=0;q<=10;q++){const f=q/10,r=Math.round(gr0+(gr1-gr0)*f+Math.sin(f*Math.PI)*2),hw=Math.round(mw*(r+1)/th),px=X+Math.round(dir*(f*2-1)*hw*0.85);if(q%2===0)Q(px,ty+r,1,1,"#e8d29a");else Q(px,ty+r,1,1,"#b8975a")}
+      /* fairy lights: tiny warm dots that glow */
+      for(let k=0;k<3;k++){const r=Math.floor(th*(0.3+rnd()*0.6)),hw=Math.round(mw*(r+1)/th),px=X+Math.round((rnd()*1.7-0.85)*hw);Q(px,ty+r,1,1,"#fff1c2");Q(px-1,ty+r,1,1,"#ffe3a044");Q(px+1,ty+r,1,1,"#ffe3a044")}
+      /* baubles with a highlight */
+      for(let k=0;k<3+(t>1?1:0);k++){const r=Math.floor(th*(0.5+rnd()*0.42)),hw=Math.round(mw*(r+1)/th),px=X+Math.round((rnd()*1.6-0.8)*hw),o=orn[(t+k)%3];Q(px-1,ty+r,3,2,o);Q(px,ty+r-1,1,4,o);Q(px-1,ty+r,1,1,"#ffffffaa")}
+      /* little red bows */
+      if(t===1||t===tiers-1){const r=Math.floor(th*0.7),hw=Math.round(mw*(r+1)/th),px=X+(t%2?1:-1)*Math.round(hw*0.4);Q(px-2,ty+r,2,2,"#9e2a2e");Q(px+1,ty+r,2,2,"#9e2a2e");Q(px,ty+r,1,1,"#6e1e22");Q(px-1,ty+r+2,1,2,"#9e2a2e");Q(px+1,ty+r+2,1,2,"#9e2a2e")}
     }
-    Q(X-1,top-2,2,6,"#d4b878");Q(X-3,top,6,2,"#d4b878");
+    Q(X-1,top-3,2,8,"#d4b878");Q(X-4,top,8,2,"#d4b878");Q(X-2,top-1,4,4,"#e8d29a");Q(X-1,top,2,2,"#fff1c2");
   };
   /* chalet geometry */
   const hw=small?52:68,hh=small?28:36,hx=Math.floor(cols*(small?0.58:0.66)),cx=hx+hw/2;
