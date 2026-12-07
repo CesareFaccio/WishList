@@ -50,10 +50,12 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 .note{font-size:16px;color:#fff1ee;margin:14px 0 0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px;padding-top:24px}
 .card{position:relative;background:var(--cash);color:var(--cashink);border:1px solid var(--brass);box-shadow:inset 0 0 0 6px var(--cash),inset 0 0 0 7px #b8975a88,0 10px 30px #0005;padding:24px 22px 22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;align-content:start}
-.slot{grid-row:span 2;width:84px;height:84px;background:var(--red2);border:1px solid var(--brass);box-shadow:inset 0 0 0 4px var(--red2),inset 0 0 0 5px #d4b87866;display:grid;place-items:center}
+.slot{width:84px;height:84px;background:var(--red2);border:1px solid var(--brass);box-shadow:inset 0 0 0 4px var(--red2),inset 0 0 0 5px #d4b87866;display:grid;place-items:center}
+.slot.logo svg{width:64px;height:64px}
+.slot.logo{background:#fbf7ef;box-shadow:inset 0 0 0 4px #fbf7ef,inset 0 0 0 5px #b8975a88}
 .slot svg{width:56px;height:56px;shape-rendering:crispEdges}
 .cat{font:600 13px "Nunito",sans-serif;letter-spacing:.06em;color:#8a7563;align-self:end}
-.card h3{font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;margin:0;color:var(--cashink);overflow-wrap:anywhere}
+.card h3{align-self:center;font:600 28px/1.1 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;margin:0;color:var(--cashink);overflow-wrap:anywhere}
 .body{grid-column:1/-1;display:grid;gap:8px;margin-top:8px}
 .meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .price{font:600 24px "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums;color:#7a5a24;white-space:nowrap}
@@ -110,13 +112,14 @@ footer{background:var(--berry);color:#e8e2d6;font-family:"Cormorant Garamond",Ge
 {
 /* ===== YOUR LIST: edit here =====
    name: gift name              price: price (any text)
-   cat: tech | book | wear | home | exp | other
+   cat: tech | book | wear | home | exp | other (picks the picture)
+   icon: "claude" | "apple" (optional: draws that logo instead of the category picture)
    url: shop link (must start with https://, or "")
    note: details
    group: true = group gift (anyone can chip in any amount) */
 const WISHES=[
-  {name:"Claude Code subscription",price:"€18 / £18 a month",cat:"tech",url:"https://claude.com/pricing",note:"The Claude Pro plan, which includes Claude Code, costs about €18 a month (plus VAT in the EU) or £18 a month in the UK. My coding sidekick for uni projects and the dissertation, so I can debug at 2am without crying at 2am.",group:false},
-  {name:"MacBook Neo, 512 GB, Indigo",price:"€899 / £799",cat:"tech",url:"https://www.apple.com/uk/shop/buy-mac/macbook-neo/indigo-512gb",note:"The 512 GB version in Indigo (blue). The euro price varies slightly by country. A light, speedy laptop to carry to every lecture and library session, so my dissertation can follow me everywhere (no more excuses!).",group:true},
+  {name:"Claude Code subscription",price:"€18 / £18 a month",cat:"tech",icon:"claude",url:"https://claude.com/pricing",note:"The Claude Pro plan, which includes Claude Code, costs about €18 a month (plus VAT in the EU) or £18 a month in the UK. My coding sidekick for uni projects and the dissertation, so I can debug at 2am without crying at 2am.",group:false},
+  {name:"MacBook Neo, 512 GB, Indigo",price:"€899 / £799",cat:"tech",icon:"apple",url:"https://www.apple.com/uk/shop/buy-mac/macbook-neo/indigo-512gb",note:"The 512 GB version in Indigo (blue). The euro price varies slightly by country. A light, speedy laptop to carry to every lecture and library session, so my dissertation can follow me everywhere (no more excuses!).",group:true},
 ];
 /* ===== end of list ===== */
 const PAL={g:"#c9d1e0",b:"#4aa3ff",s:"#8d96a8",r:"#e03a3a",G:"#2f9e55",B:"#3b5bdb",w:"#e8ecff",p:"#f5e6c8",W:"#f4f8ff",o:"#a86b34",y:"#ffd34d",d:"#5a3a1c",k:"#1a1a1a"};
@@ -130,6 +133,13 @@ const CATS={
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const glyph=k=>{const m=(CATS[k]||CATS.other)[1];let r="";m.forEach((row,y)=>[...row].forEach((ch,x)=>{if(PAL[ch])r+=`<rect x="${x}" y="${y}" width="1" height="1" fill="${PAL[ch]}"/>`}));return `<svg viewBox="0 0 10 10" aria-hidden="true">${r}</svg>`};
+const pix=(n,on,fill)=>{let r="";for(let y=0;y<n;y++){let x=0;while(x<n){if(on(x,y)){let w=1;while(x+w<n&&on(x+w,y))w++;r+=`<rect x="${x}" y="${y}" width="${w}" height="1" fill="${fill}"/>`;x+=w}else x++}}return `<svg viewBox="0 0 ${n} ${n}" aria-hidden="true">${r}</svg>`};
+const ICONS={
+  claude:()=>{const n=32,c=16,L=[15,11.5,14,11,15,12,13.5,11,15,11.5,14,12],k=L.length;
+    return pix(n,(x,y)=>{const dx=x+.5-c,dy=y+.5-c,r=Math.hypot(dx,dy);if(r<2.2)return true;
+      const a=Math.atan2(dy,dx);for(let i=0;i<k;i++){const ra=i*2*Math.PI/k+(i%3===1?.1:i%3===2?-.07:0);const d=Math.abs(((a-ra)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI);if(r<L[i]&&d*r<1.25*(1-r/L[i])+.6)return true}return false},"#d97757")},
+  apple:()=>{const m=["............GG..","..........GGG...","..........GG....",".........G......","...AAAA...AAAA..","..AAAAAAAAAAAAA.",".AAAAAAAAAAAA...",".AAAAAAAAAAA....","AAAAAAAAAAA.....","AAAAAAAAAAA.....","AAAAAAAAAAAA....",".AAAAAAAAAAAAAA.",".AAAAAAAAAAAAAA.","..AAAAAAAAAAAA..","...AAAA..AAAA...","....AA....AA...."];
+    return pix(16,(x,y)=>m[y][x]!==".","#2b2b2e")}};
 
 /* pixel scene */
 const sc=$("scene");
@@ -225,8 +235,7 @@ function render(){
   $("grid").innerHTML=list.map(i=>{
     const url=typeof i.url==="string"&&/^https:\/\//i.test(i.url)?i.url:"";
     return `<article class="card">
-      <div class="slot">${glyph(i.cat)}</div>
-      <span class="cat">${esc((CATS[i.cat]||CATS.other)[0])}</span>
+      <div class="slot${ICONS[i.icon]?" logo":""}">${ICONS[i.icon]?ICONS[i.icon]():glyph(i.cat)}</div>
       <h3>${esc(i.name)}</h3>
       <div class="body">
         <div class="meta">${i.price?`<span class="price">${esc(i.price)}</span>`:""}${i.group?`<span class="badge group">Group gift</span>`:""}</div>
