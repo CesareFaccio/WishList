@@ -31,7 +31,7 @@ h1{font:600 clamp(40px,6.5vw,64px)/1.02 "Cormorant Garamond",Georgia,serif;lette
 .fig{position:relative;height:clamp(230px,30vw,330px);margin-top:-8px}
 .fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 .flakes{position:absolute;inset:0;pointer-events:none;z-index:1}
-.flakes i{position:absolute;top:-10px;width:4px;height:4px;background:var(--snow);opacity:.85;animation:fall linear infinite}
+.flakes i{position:absolute;top:-10px;width:3px;height:3px;background:var(--snow);opacity:.85;animation:fall linear infinite}
 @keyframes fall{to{transform:translate3d(-20px,520px,0)}}
 main{position:relative;background:var(--bgred);background-image:linear-gradient(var(--bgred2) 2px,transparent 2px),linear-gradient(90deg,var(--bgred2) 2px,transparent 2px);background-size:48px 48px;padding-block:24px 56px}
 main::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--red) 0 16px,var(--cash) 16px 32px);border-bottom:2px solid var(--brass)}
@@ -135,20 +135,30 @@ const glyph=k=>{const m=(CATS[k]||CATS.other)[1];let r="";m.forEach((row,y)=>[..
 const sc=$("scene");
 const drawScene=()=>{
   const W=sc.clientWidth,H=sc.clientHeight;if(!W||!H)return;
-  const c=W<600?6:8,cols=Math.ceil(W/c),rows=Math.ceil(H/c);
+  const p=2,cols=Math.ceil(W/p),rows=Math.ceil(H/p),small=W<600;
   let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-  const out=[];const R=(x,y,w,h,f)=>out.push(`<rect x="${x*c}" y="${y*c}" width="${w*c}" height="${h*c}" fill="${f}"/>`);
-  const sky=["#0e1838","#132049","#18295a","#1e336b","#263f7a"];
-  sky.forEach((f,i)=>R(0,Math.floor(i*rows/sky.length),cols,Math.ceil(rows/sky.length)+1,f));
-  for(let i=0;i<cols*0.6;i++){const x=Math.floor(rnd()*cols),y=Math.floor(rnd()*rows*0.45);R(x,y,1,1,rnd()>.8?"#ffe9a8":"#c8d6ff")}
-  const mx=Math.floor(cols*0.86),my=3;R(mx+1,my,3,5,"#f3eccf");R(mx,my+1,5,3,"#f3eccf");R(mx+2,my+1,1,1,"#d9cfa8");R(mx+3,my+3,1,1,"#d9cfa8");
-  const g=rows-Math.max(10,Math.floor(rows*0.34));
-  const ridge=(amp,base,f1,f2,ph,fill,cap)=>{for(let x=0;x<cols;x++){const h=Math.round(base+amp*(Math.sin(x*f1+ph)*.6+Math.sin(x*f2+ph*2)*.4));const top=g-h;R(x,top,1,g-top,fill);R(x,top,1,Math.min(3,Math.max(1,Math.round(h/5))),cap)}};
-  ridge(rows*0.22,rows*0.28,0.045,0.11,1,"#2f4a8a","#cfdcff");
-  ridge(rows*0.14,rows*0.16,0.07,0.17,4,"#22386f","#eef4ff");
-  const F=4,u=c/F,Q=(x,y,w,h,f)=>out.push(`<rect x="${x*u}" y="${y*u}" width="${w*u}" height="${h*u}" fill="${f}"/>`);
-  const tree=(x,h)=>{
-    const X=x*F,B=g*F,Hh=h*F,top=B-Hh,trunk=7,tiers=h>14?4:3,th=Math.round((Hh-trunk)/tiers*1.5),orn=["#d4b878","#9e2a2e","#f2ebdf"];
+  const out=[`<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1838"/><stop offset=".65" stop-color="#1e336b"/><stop offset="1" stop-color="#2b4581"/></linearGradient><radialGradient id="glow"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".55"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient><radialGradient id="mglow"><stop offset="0" stop-color="#f3eccf" stop-opacity=".25"/><stop offset="1" stop-color="#f3eccf" stop-opacity="0"/></radialGradient></defs><rect width="${W}" height="${H}" fill="url(#skyg)"/>`];
+  const Q=(x,y,w,h,f)=>out.push(`<rect x="${x*p}" y="${y*p}" width="${w*p}" height="${h*p}" fill="${f}"/>`);
+  const disc=(cx,cy,r,f)=>{for(let y=-r;y<=r;y++){const w=Math.round(Math.sqrt(r*r-y*y));Q(cx-w,cy+y,w*2,1,f)}};
+  /* stars */
+  for(let i=0;i<cols*0.22;i++){const x=Math.floor(rnd()*cols),y=Math.floor(rnd()*rows*0.55),b=rnd();Q(x,y,1,1,b>.85?"#ffe9a8":"#c8d6ff");if(b>.94){Q(x-2,y,5,1,"#ffe9a855");Q(x,y-2,1,5,"#ffe9a855")}}
+  /* moon */
+  const mx=Math.floor(cols*(small?0.16:0.86)),my=Math.floor(rows*0.2),mr=small?10:13;
+  out.push(`<circle cx="${mx*p}" cy="${my*p}" r="${mr*p*3}" fill="url(#mglow)"/>`);
+  disc(mx,my,mr,"#f3eccf");disc(mx+4,my-1,mr-1,"#f3eccf");disc(mx-3,my-3,3,"#e2d8b4");disc(mx+3,my+4,2,"#e2d8b4");disc(mx-5,my+5,1,"#e2d8b4");
+  const g=rows-Math.max(40,Math.floor(rows*0.34));
+  /* mountains with lit and shaded faces and a jagged snowline */
+  const ridge=(amp,base,f1,f2,ph,lit,shade,cap,capS)=>{
+    const hf=x=>base+amp*(Math.pow(1-Math.abs(Math.sin(x*f1+ph)),1.6)*.75+Math.sin(x*f2+ph*2)*.25);
+    for(let x=0;x<cols;x++){
+      const h=Math.round(hf(x)),top=g-h,up=hf(x+3)>=hf(x-3);
+      Q(x,top,1,g-top,up?lit:shade);
+      const sl=base+amp*0.22,sd=h>sl?Math.round((h-sl)*0.7+2+Math.sin(x*.31+ph)*1.5+Math.sin(x*.07)*2):1;Q(x,top,1,Math.max(1,sd),up?cap:capS)}};
+  ridge(rows*0.22,rows*0.28,0.011,0.028,1,"#34508f","#2a4380","#dfe8ff","#b7c6ea");
+  ridge(rows*0.14,rows*0.16,0.018,0.043,4,"#263d76","#1e3367","#eef4ff","#c6d3f0");
+  /* trees */
+  const tree=(X,Hh)=>{
+    const B=g,top=B-Hh,trunk=7,tiers=Hh>56?4:3,th=Math.round((Hh-trunk)/tiers*1.5),orn=["#d4b878","#9e2a2e","#f2ebdf"];
     Q(X-2,B-trunk,4,trunk,"#4a2f17");Q(X-2,B-trunk,1,trunk,"#6b4426");
     for(let t=0;t<tiers;t++){
       const ty=top+3+Math.round(t*(Hh-trunk-3-th)/(tiers-1)),mw=Math.round(Hh*0.27*(0.5+0.5*(t+1)/tiers));
@@ -163,28 +173,49 @@ const drawScene=()=>{
     }
     Q(X-1,top-2,2,6,"#d4b878");Q(X-3,top,6,2,"#d4b878");
   };
-  const hx=Math.floor(cols*(W<600?0.58:0.66)),hw=W<600?13:17,hh=W<600?7:9;
-  for(let i=0;i<cols;i+=Math.floor(4+rnd()*7)){if(Math.abs(i-hx-hw/2)<hw/2+5)continue;if(W>=600&&i<cols*0.12)continue;tree(i,Math.floor(8+rnd()*(W<600?8:12)))}
-  R(hx,g-hh,hw,hh,"#8a5a2b");for(let y=g-hh+1;y<g;y+=2)R(hx,y,hw,1,"#7a4e24");
-  const rh=Math.ceil(hw/2)+1;for(let i=0;i<rh;i++){R(hx-1+i,g-hh-rh+i,hw+2-2*i,1,i===0?"#f4f8ff":"#c4211c");R(hx-1+i,g-hh-rh+i,1,1,"#f4f8ff");R(hx+hw-i,g-hh-rh+i,1,1,"#f4f8ff")}
-  R(hx-2,g-hh-1,hw+4,1,"#f4f8ff");
-  const lights=["#e03a3a","#2f9e55","#ffd34d","#4aa3ff"];for(let x=hx;x<hx+hw;x+=2)R(x,g-hh,1,1,lights[(x/2|0)%4]);
-  const win=(x,y)=>{R(x,y,3,3,"#ffd34d");R(x+1,y,1,3,"#e8a23a");R(x,y+1,3,1,"#e8a23a")};win(hx+2,g-hh+2);win(hx+hw-5,g-hh+2);
-  R(hx+Math.floor(hw/2)-1,g-4,3,4,"#4a2c12");R(hx+Math.floor(hw/2)-1,g-hh+1,3,3,"#2f9e55");R(hx+Math.floor(hw/2),g-hh+2,1,1,"#22151a");R(hx+Math.floor(hw/2),g-hh+4,1,1,"#ff3b30");
-  R(hx+hw-4,g-hh-rh+1,2,4,"#5d6370");
-  for(let i=0;i<6;i++)R(hx+hw-4+(i%2),g-hh-rh-2-i*2,1,1,"#ffffff55");
-  for(let x=0;x<cols;x++){const s=2+(rnd()>.7?1:0);R(x,g-s+2,1,s,"#f4f8ff");}
-  const dirtTop=g+2,stoneTop=g+2+Math.max(3,Math.floor((rows-g)*0.4));
-  for(let y=dirtTop;y<rows;y++)for(let x=0;x<cols;x++){
-    const stone=y>=stoneTop+(rnd()>.6?1:0),r=rnd();
-    let f=stone?(r>.85?"#3a3e47":r>.15?"#4a4f5a":"#555b67"):(r>.85?"#5e3a1f":r>.2?"#6b4226":"#7a4c2c");
-    if(stone&&r<.025)f="#ffd34d";else if(stone&&r<.04)f="#5fd0e8";else if(stone&&r<.05)f="#e03a3a";
-    R(x,y,1,1,f)}
-  R(0,dirtTop,cols,1,"#dfe8f5");
+  /* chalet geometry */
+  const hw=small?52:68,hh=small?28:36,hx=Math.floor(cols*(small?0.58:0.66)),cx=hx+hw/2;
+  for(let i=0;i<cols;i+=Math.floor(16+rnd()*28)){if(Math.abs(i-cx)<hw/2+22)continue;if(!small&&i<cols*0.12)continue;tree(i,Math.floor(32+rnd()*(small?32:48)))}
+  /* glow behind the house */
+  out.push(`<ellipse cx="${cx*p}" cy="${(g-hh/2)*p}" rx="${hw*p*1.1}" ry="${hh*p*1.3}" fill="url(#glow)"/>`);
+  /* chimney + smoke */
+  const chx=hx+hw-16;Q(chx,g-hh-30,8,26,"#5d6370");Q(chx,g-hh-30,2,26,"#737a88");Q(chx-1,g-hh-31,10,3,"#eef4ff");
+  for(let i=0;i<5;i++)out.push(`<circle cx="${(chx+4+i*3)*p}" cy="${(g-hh-36-i*7)*p}" r="${(2+i)*p}" fill="#e8ecf5" opacity="${.35-i*.06}"/>`);
+  /* log walls */
+  Q(hx,g-hh,hw,hh,"#8a5a2b");
+  for(let y=g-hh;y<g;y+=4){Q(hx,y,hw,1,"#a8743c");Q(hx,y+3,hw,1,"#6b4220")}
+  Q(hx,g-hh,3,hh,"#5a3a1c");Q(hx+hw-3,g-hh,3,hh,"#5a3a1c");
+  /* roof with shingles and thick snow */
+  const rh=Math.ceil(hw/2)+4;
+  for(let i=0;i<rh;i++){const x0=hx-4+i,w=hw+8-2*i;if(w<=0)break;const y=g-hh-rh+i+1;Q(x0,y,w,1,i%4===0?"#6e1e22":"#8c2a2e");if(i%4===2)for(let k=x0+((i/4|0)%2?3:0);k<x0+w;k+=6)Q(k,y,1,2,"#6e1e22")}
+  for(let i=0;i<rh;i++){const y=g-hh-rh+i+1,w=Math.max(1,4-Math.floor(i/(rh/3)));Q(hx-4+i,y,w,1,"#f4f8ff");Q(hx+hw+4-i-w,y,w,1,"#dfe8f5")}
+  Q(hx-6,g-hh,hw+12,3,"#f4f8ff");Q(hx-6,g-hh+3,hw+12,1,"#c6d3f0");
+  for(let x=hx-4;x<hx+hw+4;x+=5+Math.floor(rnd()*4))Q(x,g-hh+4,1,1+Math.floor(rnd()*3),"#eef4ff");
+  /* string lights hanging under the eave */
+  const bulbs=["#d4b878","#9e2a2e","#f2ebdf","#4a8a5c"];
+  for(let x=hx+2,k=0;x<hx+hw-2;x+=5,k++){const sag=Math.round(Math.sin((x-hx)/(hw)*Math.PI*3)**2*3);Q(x,g-hh+5+sag,2,2,bulbs[k%4])}
+  /* windows */
+  const win=(x,y)=>{Q(x-1,y-1,14,16,"#4a2f17");Q(x,y,12,14,"#ffd98a");Q(x,y,12,3,"#ffe9b8");Q(x+5,y,2,14,"#6b4426");Q(x,y+6,12,2,"#6b4426");Q(x-2,y+14,16,2,"#eef4ff")};
+  win(hx+8,g-hh+10);win(hx+hw-20,g-hh+10);
+  /* door + wreath */
+  const dx=Math.round(cx)-6;Q(dx-1,g-20,14,20,"#3f2612");Q(dx,g-19,12,19,"#5a3a1c");Q(dx+5,g-19,1,19,"#4a2f17");Q(dx+9,g-10,2,2,"#d4b878");
+  disc(dx+6,g-hh+9,5,"#2f6b45");disc(dx+6,g-hh+9,2,"#5a3a1c");Q(dx+4,g-hh+13,4,2,"#9e2a2e");Q(dx+2,g-hh+4,2,2,"#9e2a2e");Q(dx+9,g-hh+6,2,2,"#d4b878");
+  /* snow ground with drifts */
+  for(let x=0;x<cols;x++){const s=6+Math.round(Math.sin(x*.05)*2+Math.sin(x*.13+1)*1.5);Q(x,g-s+6,1,s,"#f4f8ff");Q(x,g+5,1,1,"#dfe8f5")}
+  for(let i=0;i<cols*0.3;i++)Q(Math.floor(rnd()*cols),g+Math.floor(rnd()*4),1,1,"#ffffff");
+  /* dirt and stone strata */
+  const dirtTop=g+6,stoneTop=dirtTop+Math.max(12,Math.floor((rows-dirtTop)*0.4));
+  Q(0,dirtTop,cols,stoneTop-dirtTop,"#6b4226");
+  for(let i=0;i<cols*1.2;i++){const r=rnd();Q(Math.floor(rnd()*cols),dirtTop+Math.floor(rnd()*(stoneTop-dirtTop)),2+Math.floor(r*3),1,r>.5?"#5e3a1f":"#7a4c2c")}
+  for(let x=0;x<cols;x++){const d=Math.round(Math.sin(x*.21)*1.5+rnd()*1.2);Q(x,stoneTop+d-1,1,3,"#4a4f5a")}
+  Q(0,stoneTop+2,cols,rows-stoneTop,"#4a4f5a");
+  for(let y=stoneTop+2,row=0;y<rows;y+=8,row++){Q(0,y,cols,1,"#3a3e47");for(let x=(row%2)*10;x<cols;x+=20){Q(x,y,1,8,"#3a3e47");Q(x+1,y+1,18,1,"#555b67")}}
+  const ores=[["#d4b878","#f0dca0"],["#5fd0e8","#a9ecf7"],["#9e2a2e","#c9555a"]];
+  for(let i=0;i<cols*0.05;i++){const o=ores[i%3],x=Math.floor(rnd()*cols),y=stoneTop+4+Math.floor(rnd()*Math.max(1,rows-stoneTop-8));Q(x,y,3,2,o[0]);Q(x+2,y+2,2,2,o[0]);Q(x,y,1,1,o[1]);Q(x+2,y+2,1,1,o[1])}
   sc.innerHTML=out.join("");
 };
 const sceneRO=new ResizeObserver(drawScene);sceneRO.observe(sc);
-const fl=$("flakes");fl.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%9}s;animation-delay:-${(i*13)%12}s;${i%3?"":"width:6px;height:6px;"}"></i>`).join("");
+const fl=$("flakes");fl.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;animation-duration:${6+(i*7)%9}s;animation-delay:-${(i*13)%12}s;${i%3?"":"width:4px;height:4px;"}"></i>`).join("");
 
 
 function render(){
